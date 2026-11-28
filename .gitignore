@@ -1,5 +1,5 @@
 # ==============================================================================
-# .gitignore for C2V Toolkit & Proxy (toolc2v)
+# .gitignore for C2V Toolkit & Proxy (06_TOOL_CUOP_LOC_VIDEO_C2V)
 # ==============================================================================
 
 # OS & System files
@@ -21,6 +21,8 @@ $RECYCLE.BIN/
 # Python artifacts
 __pycache__/
 *.py[cod]
+*.pyo
+*.pyd
 *$py.class
 *.so
 .Python
@@ -43,6 +45,8 @@ wheels/
 .coverage
 htmlcov/
 .tox/
+.nox/
+.hypothesis/
 
 # Virtual Environments
 .venv/
@@ -62,29 +66,37 @@ pnpm-debug.log*
 .vite/
 app/.vite/
 app/out/
+out/
 app/node_modules/
 app/test-results/
+test-results/
+playwright-report/
+.playwright-mcp/
 .release-state*.json
 .release-keep/
+*.tsbuildinfo
 
 # Video & Media downloads (keep downloads folders empty)
 *.mp4
+!auto_cuop_video_github/docs/media/*.mp4
 *.mkv
 *.avi
 *.webm
 *.mov
 *.flv
-*.ts
+*.m2ts
+*.mts
 *.mp3
 *.wav
 **/downloads/*
 !**/downloads/.gitkeep
 
-# Archives & Large Backups
+# Archives & Large Backups (100MB+ or compressed backups)
 *.zip
 *.rar
 *.7z
 *.tar
+!c2v-proxy/bundle/*.tar
 *.tar.gz
 *.iso
 proxy-HMA.zip
@@ -93,7 +105,6 @@ WireGuard-proxy.zip
 # Large binary resources & sing-box
 /proxy-HMA/app/resources/sing-box/
 /proxy-HMA/app/resources/sing-box-src/
-out/
 
 # Local credentials & secrets
 .env
@@ -107,6 +118,12 @@ device.json
 p12pass
 login_info.json
 
+# Local user-downloaded VPN configs (do not commit user credentials)
+nordvpn_ovpn/
+surfshark_ovpn/
+pia_ovpn/
+expressvpn_ovpn/
+
 # Runtime data & temp configs
 data/confs/*.conf
 data/profiles.json
@@ -118,6 +135,13 @@ manager/farm-state.json
 *.db
 *.sqlite
 *.sqlite3
+*.log
+logs/
+
+# Exception: allow site data & bundle gitkeeps
+!proxy-HMA/site/src/data/
+!proxy-HMA/node/ca/*.pem
+!proxy-HMA/app/resources/ca/
 
 # Duplicate nested workspace copy
 /tool/
