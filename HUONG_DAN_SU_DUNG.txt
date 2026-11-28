@@ -1,0 +1,22 @@
+================================================================================
+   [06] TOOL CƯỚP & LỌC TẢI VIDEO TIKTOK (C2V TOOLKIT & PROXY)
+================================================================================
+
+1. CHỨC NĂNG CHÍNH:
+   - Bộ công cụ C2V tự động hóa tải và xử lý video TikTok hàng loạt:
+     + .\auto_cuop_video_github : Script tự động cướp video từ kênh mục tiêu.
+     + .\c2v-auto              : Tool auto tải và xử lý video.
+     + .\c2v-loc-link          : Lọc và trích xuất danh sách link video sạch.
+     + .\c2v-download          : Tải video TikTok không watermark.
+     + .\c2v-shorts            : Chuyên tải và tối ưu video dạng Shorts.
+     + .\proxy-HMA             : Tiện ích đổi IP tự động qua HideMyAss VPN.
+     + .\WireGuard-proxy       : Proxy routing qua giao thức WireGuard.
+
+2. CÁCH SỬ DỤNG:
+   - Mở thư mục con tương ứng với tác vụ bạn cần:
+     + Chạy cướp video: vào "auto_cuop_video_github" chạy "run_cli.bat"
+     + Chạy c2v-auto: vào "c2v-auto" chạy "run.bat"
+     + Chạy c2v-loc-link: vào "c2v-loc-link" chạy "run.bat"
+     + Đổi IP proxy: vào "proxy-HMA" hoặc "WireGuard-proxy" chạy file ".bat".
+================================================================================
+

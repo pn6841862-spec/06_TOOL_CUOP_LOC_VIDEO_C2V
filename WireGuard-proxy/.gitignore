@@ -1,0 +1,14 @@
+/main
+/wireproxy
+*.sw?
+/.idea
+.goreleaser.yml
+*.conf
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+*.spec
+data/confs/*.conf
+data/profiles.json

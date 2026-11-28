@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "BETA TOOL Lọc Link",
+  "short_name": "BETA TOOL",
+  "version": "1.1.0",
+  "description": "Gom và lọc link video TikTok, Instagram Reel, Facebook, YouTube để dán vào BETA TOOL.",
+  "action": {
+    "default_title": "BETA TOOL Lọc Link",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.instagram.com/*",
+        "*://instagram.com/*",
+        "*://*.facebook.com/*",
+        "*://facebook.com/*",
+        "*://*.fb.com/*",
+        "*://fb.watch/*",
+        "*://*.tiktok.com/*",
+        "*://tiktok.com/*",
+        "*://*.youtube.com/*",
+        "*://youtube.com/*",
+        "*://youtu.be/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "clipboardRead",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "*://*.instagram.com/*",
+    "*://instagram.com/*",
+    "*://*.facebook.com/*",
+    "*://facebook.com/*",
+    "*://*.fb.com/*",
+    "*://fb.watch/*",
+    "*://*.tiktok.com/*",
+    "*://tiktok.com/*",
+    "*://*.youtube.com/*",
+    "*://youtube.com/*",
+    "*://youtu.be/*"
+  ]
+}

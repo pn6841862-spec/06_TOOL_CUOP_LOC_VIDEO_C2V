@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BETA TOOL — Shadowban / Passkey / Video Trùng</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --border-focus: #2563eb;
+      --text: #0f172a;
+      --muted: #334155;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --ok: #047857;
+      --ok-bg: #d1fae5;
+      --ok-border: #6ee7b7;
+      --warn: #b91c1c;
+      --warn-bg: #fee2e2;
+      --warn-border: #fca5a5;
+      --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.08);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.08);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Be Vietnam Pro", sans-serif;
+      background: radial-gradient(circle at top, #dbeafe 0%, var(--bg) 45%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 840px; margin: 0 auto; padding: 32px 20px 60px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .brand {
+      font-weight: 800; font-size: 20px; letter-spacing: -0.2px; color: #0f172a;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .brand::before {
+      content: ""; display: inline-block; width: 10px; height: 10px;
+      background: var(--accent); border-radius: 999px;
+    }
+    .pill {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 999px;
+      padding: 7px 16px; font-size: 13px; font-weight: 700; color: #1e293b;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav {
+      display: flex; gap: 6px; padding: 6px; border-radius: 999px;
+      background: var(--card); border: 1.5px solid var(--border); margin-bottom: 32px;
+      justify-content: center; flex-wrap: wrap; box-shadow: var(--shadow-sm);
+    }
+    .nav button {
+      border: none; background: transparent; color: #1e293b; padding: 10px 22px;
+      border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 14.5px;
+      transition: all 0.2s ease;
+    }
+    .nav button:hover { color: #000000; background: #e2e8f0; }
+    .nav button.active {
+      background: var(--accent); color: #ffffff;
+      box-shadow: 0 2px 4px 0 rgba(37, 99, 235, 0.35);
+    }
+    h1 { text-align: center; font-size: 32px; margin: 0 0 8px; font-weight: 800; letter-spacing: -0.5px; color: #0f172a; }
+    .sub { text-align: center; color: #334155; margin: 0 0 28px; font-size: 15px; font-weight: 600; }
+    .panel {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 22px; margin-bottom: 24px; box-shadow: var(--shadow-md);
+    }
+    textarea {
+      width: 100%; min-height: 120px; background: #ffffff; color: #0f172a;
+      border: 1.5px solid #94a3b8; border-radius: 12px; padding: 14px;
+      font-size: 14.5px; font-weight: 500; resize: vertical; outline: none; font-family: inherit;
+      box-shadow: inset 0 1px 2px 0 rgb(0 0 0 / 0.04);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    textarea:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+    .actions { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+    .btn-primary {
+      background: var(--accent); color: #ffffff; border: none; border-radius: 999px;
+      padding: 11px 32px; font-weight: 800; cursor: pointer; font-size: 14.5px;
+      box-shadow: 0 2px 5px 0 rgba(37, 99, 235, 0.3);
+      transition: background 0.2s ease;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:disabled { opacity: 0.5; cursor: wait; }
+    .result-card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 18px; margin-top: 14px; box-shadow: var(--shadow-sm);
+    }
+    .result-head {
+      display: flex; justify-content: space-between; font-weight: 800;
+      margin-bottom: 10px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 8px;
+      color: #0f172a; font-size: 14.5px;
+    }
+    .tree {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px; line-height: 1.8; color: #0f172a; font-weight: 600;
+    }
+    .ok {
+      background: var(--ok-bg); color: var(--ok); border: 1.5px solid var(--ok-border);
+      border-radius: 999px; padding: 2px 10px; font-weight: 800; font-size: 13px;
+      display: inline-block;
+    }
+    .warn {
+      background: var(--warn-bg); color: var(--warn); border: 1.5px solid var(--warn-border);
+      border-radius: 999px; padding: 2px 10px; font-weight: 800; font-size: 13px;
+      display: inline-block;
+    }
+    a { color: #1d4ed8; text-decoration: none; font-weight: 700; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">BETA TOOL · CHECK</div>
+      <div class="pill">Chế độ Local · Không giới hạn lượt check</div>
+    </div>
+
+    <div class="nav">
+      <button class="active" data-tab="shadowban">Shadowban</button>
+      <button data-tab="passkey">Passkey</button>
+      <button data-tab="duplicate">Video trùng</button>
+      <button data-tab="checked">Đã check (<span id="checkedCount">0</span>)</button>
+      <button data-tab="history">Lịch sử</button>
+    </div>
+
+    <h1 id="pageTitle">Check Shadowban</h1>
+    <p class="sub" id="pageSub">Kiểm tra video hoặc kênh TikTok có bị hạn chế đề xuất.</p>
+
+    <div class="panel" id="inputPanel">
+      <textarea id="targets" placeholder="Dán liên kết, @user, username hoặc ID video (mỗi dòng 1 mục)"></textarea>
+      <div class="actions">
+        <span style="color: var(--muted); font-size: 12px;">Hỗ trợ tối đa 10 mục/lần · Dữ liệu lưu SQLite cục bộ</span>
+        <button class="btn-primary" id="btnCheck">Kiểm tra</button>
+      </div>
+    </div>
+
+    <div id="results"></div>
+  </div>
+
+  <script>
+    const META = {
+      shadowban: {
+        title: "Check Shadowban",
+        sub: "Kiểm tra video hoặc kênh TikTok có bị hạn chế đề xuất.",
+        ph: "Dán liên kết, @user, username hoặc ID video"
+      },
+      passkey: {
+        title: "Check Passkey",
+        sub: "Xem tài khoản TikTok có Passkey / email / SĐT / OAuth (Google, Facebook…) / mật khẩu hay không.",
+        ph: "Mỗi dòng 1 username hoặc link profile\n@username\nhttps://www.tiktok.com/@username"
+      },
+      duplicate: {
+        title: "Check Video Trùng",
+        sub: "Dán link/ID video, hoặc username / link kênh để check 5 video gần nhất — kèm shadowban & bản gốc.",
+        ph: "Dán link video, @user hoặc link kênh"
+      },
+      checked: {
+        title: "Video Đã Check",
+        sub: "Cơ sở dữ liệu dấu vân tay dHash cục bộ dùng để đối chiếu video trùng."
+      },
+      history: {
+        title: "Lịch sử Check",
+        sub: "Các lần kiểm tra gần đây."
+      }
+    };
+
+    let currentTab = "shadowban";
+    const resultsEl = document.getElementById("results");
+    const inputPanel = document.getElementById("inputPanel");
+    const targetsEl = document.getElementById("targets");
+    const btnCheck = document.getElementById("btnCheck");
+
+    async function refreshCheckedCount() {
+      const r = await fetch("/api/checked").then(x => x.json());
+      document.getElementById("checkedCount").textContent = (r.items || []).length;
+    }
+
+    document.querySelectorAll(".nav button").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTab = btn.dataset.tab;
+        document.getElementById("pageTitle").textContent = META[currentTab].title;
+        document.getElementById("pageSub").textContent = META[currentTab].sub;
+        resultsEl.innerHTML = "";
+        if (currentTab === "checked" || currentTab === "history") {
+          inputPanel.style.display = "none";
+          await loadList(currentTab);
+        } else {
+          inputPanel.style.display = "block";
+          targetsEl.placeholder = META[currentTab].ph;
+        }
+      });
+    });
+
+    async function loadList(tab) {
+      const url = tab === "checked" ? "/api/checked" : "/api/history";
+      const data = await fetch(url).then(r => r.json());
+      const items = data.items || [];
+      if (!items.length) {
+        resultsEl.innerHTML = '<div class="panel">Chưa có dữ liệu nào.</div>';
+        return;
+      }
+      resultsEl.innerHTML = items.map(it => {
+        if (tab === "checked") {
+          return `<div class="result-card"><div class="result-head"><span>${it.author || ''} · ${it.video_id}</span><span>dHash: ${it.dhash}</span></div><div>${it.title || ''} — <a href="${it.url}" target="_blank">Mở video</a></div></div>`;
+        }
+        return `<div class="result-card"><div class="result-head"><span>[${it.tool_type}] ${it.target}</span><span>${it.created_at.slice(0,19)}</span></div><div>${it.summary}</div></div>`;
+      }).join("");
+    }
+
+    btnCheck.addEventListener("click", async () => {
+      const lines = targetsEl.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      if (!lines.length) return;
+      btnCheck.disabled = true;
+      btnCheck.textContent = "Đang kiểm tra...";
+      try {
+        const res = await fetch(`/api/check/${currentTab}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ targets: lines })
+        }).then(r => r.json());
+        renderResults(currentTab, res.items || []);
+        await refreshCheckedCount();
+      } finally {
+        btnCheck.disabled = false;
+        btnCheck.textContent = "Kiểm tra";
+      }
+    });
+
+    function renderResults(tab, items) {
+      resultsEl.innerHTML = items.map(item => {
+        if (!item.ok && item.error) {
+          return `<div class="result-card"><div class="result-head"><span>${item.target}</span><span class="warn">Lỗi</span></div><div>${item.error}</div></div>`;
+        }
+        if (tab === "passkey") {
+          return `<div class="result-card">
+            <div class="result-head"><span>${item.target}</span><span>${item.profile_exists ? "Hồ sơ tồn tại" : "Không xác minh"}</span></div>
+            <div class="tree">
+              ├ Passkey: ${item.passkey}<br/>
+              ├ Email: ${item.email}<br/>
+              ├ SĐT: ${item.phone}<br/>
+              ├ OAuth: ${item.oauth}<br/>
+              └ Mật khẩu: ${item.password}
+            </div>
+            <div style="margin-top:8px; color: var(--muted); font-size:12px;">${item.note}</div>
+          </div>`;
+        }
+        const cards = (item.videos || []).map((v, idx) => `
+          <div style="margin-top:10px; padding-top:8px; border-top:1px solid #f1f5f9;">
+            <div><strong>🎬 Video ${idx + 1}</strong> — ${v.title || v.video_id}</div>
+            <div class="tree">
+              ${v.duplicate ? `├ Trùng: <span class="${v.duplicate.includes('TRÙNG') ? 'warn' : 'ok'}">${v.duplicate}</span><br/>` : ''}
+              ├ Shadowban: <span class="${v.shadowban.includes('NGHI') ? 'warn' : 'ok'}">${v.shadowban}</span><br/>
+              ├ GEO: ${v.geo}<br/>
+              ${v.original_url ? `├ Gốc: <a href="${v.original_url}" target="_blank">Xem bản gốc</a><br/>` : ''}
+              └ ▶ ${v.views.toLocaleString()} · ♥ ${v.likes.toLocaleString()} · 💬 ${v.comments.toLocaleString()}
+            </div>
+          </div>`).join("");
+        return `<div class="result-card"><div class="result-head"><span>${item.target}</span><span>${item.summary || ''}</span></div>${cards}</div>`;
+      }).join("");
+    }
+
+    refreshCheckedCount();
+  </script>
+</body>
+</html>

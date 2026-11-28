@@ -1,0 +1,34 @@
+﻿# Secrets / local data
+.env
+data/
+*.db
+login_info.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Archives / binary / logs (ngoài bundle)
+*.tar
+*.zip
+*.exe
+*.log
+node_modules/
+
+# Cho phép bundle cài nhanh
+!bundle/
+!bundle/**
+
+# User-downloaded VPN configs (không commit)
+nordvpn_ovpn/
+pia_ovpn/
+surfshark_ovpn/
+expressvpn_ovpn/
+*.ovpn
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,123 @@
+# ==============================================================================
+# .gitignore for C2V Toolkit & Proxy (toolc2v)
+# ==============================================================================
+
+# OS & System files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+# IDE & Editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+*.sublime-project
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Node / Electron / Web build artifacts
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-debug.log*
+.vite/
+app/.vite/
+app/out/
+app/node_modules/
+app/test-results/
+.release-state*.json
+.release-keep/
+
+# Video & Media downloads (keep downloads folders empty)
+*.mp4
+*.mkv
+*.avi
+*.webm
+*.mov
+*.flv
+*.ts
+*.mp3
+*.wav
+**/downloads/*
+!**/downloads/.gitkeep
+
+# Archives & Large Backups
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.iso
+proxy-HMA.zip
+WireGuard-proxy.zip
+
+# Large binary resources & sing-box
+/proxy-HMA/app/resources/sing-box/
+/proxy-HMA/app/resources/sing-box-src/
+out/
+
+# Local credentials & secrets
+.env
+.env.local
+.env.*.local
+*.p12
+*.pfx
+secrets/
+tokenCoreSE.json
+device.json
+p12pass
+login_info.json
+
+# Runtime data & temp configs
+data/confs/*.conf
+data/profiles.json
+status/
+configs/
+inbox/
+manager/data/
+manager/farm-state.json
+*.db
+*.sqlite
+*.sqlite3
+
+# Duplicate nested workspace copy
+/tool/

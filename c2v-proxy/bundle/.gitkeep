@@ -1,0 +1,3 @@
+# Bundle assets for customer builds (image tar, etc.)
+# Created by: packaging/build_windows.ps1
+# File expected: vpn-proxy-pool-v3.tar

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BETA TOOL — Lọc Link</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="brand-row">
+        <div class="brand">BETA TOOL</div>
+        <span class="version-badge">v1.1.0</span>
+      </div>
+      <p class="tagline">Làm sạch &amp; lọc link TikTok · IG Reel · Facebook · YouTube</p>
+      <div class="site" id="siteBadge">Đang khởi tạo…</div>
+    </header>
+
+    <section class="panel">
+      <!-- Quick instructions / tips -->
+      <div class="quick-guide">
+        <div class="guide-item">💡 <b>Cách 1:</b> Dán bất kỳ link / văn bản nào vào ô rồi bấm <b>⚡ Lọc &amp; Làm sạch</b></div>
+        <div class="guide-item">🌐 <b>Cách 2:</b> Mở tab Reels/TikTok/FB → Bấm <b>▶ Tự động cuộn</b> để tool tự gom video!</div>
+      </div>
+
+      <!-- Auto-scroll Controller Bar -->
+      <div class="autoscroll-bar">
+        <button type="button" id="btnAutoScroll" class="btn autoscroll-btn" title="Tự động cuộn trang mạng xã hội và gom video vào bộ nhớ">
+          <span id="iconAutoScroll" class="scroll-icon">▶</span>
+          <span id="lblAutoScroll">Tự động cuộn trang &amp; gom link</span>
+        </button>
+        <select id="selScrollSpeed" class="scroll-speed" title="Tốc độ cuộn trang">
+          <option value="1500">Nhanh (1.5s)</option>
+          <option value="2300" selected>Chuẩn (2.3s)</option>
+          <option value="3500">Chậm (3.5s)</option>
+        </select>
+      </div>
+
+      <!-- Filter chips with counters -->
+      <div class="filters" id="filters">
+        <button type="button" class="chip active" data-mode="all">
+          Tất cả <span id="chipAll" class="chip-count">0</span>
+        </button>
+        <button type="button" class="chip" data-mode="tiktok">
+          TikTok <span id="chipTikTok" class="chip-count">0</span>
+        </button>
+        <button type="button" class="chip" data-mode="instagram">
+          Instagram <span id="chipIg" class="chip-count">0</span>
+        </button>
+        <button type="button" class="chip" data-mode="facebook">
+          Facebook <span id="chipFb" class="chip-count">0</span>
+        </button>
+        <button type="button" class="chip" data-mode="youtube">
+          YouTube <span id="chipYt" class="chip-count">0</span>
+        </button>
+      </div>
+
+      <!-- Stats counter -->
+      <div class="stats">
+        <div class="stat">
+          <strong id="countShow">0</strong>
+          <span>đang hiện</span>
+        </div>
+        <div class="stat">
+          <strong id="countTotal">0</strong>
+          <span>link sạch</span>
+        </div>
+        <div class="stat">
+          <strong id="countDuplicates">0</strong>
+          <span>đã loại trùng</span>
+        </div>
+      </div>
+
+      <!-- Main Input / Output Textarea (EDITABLE) -->
+      <div class="textarea-wrap">
+        <textarea id="out" spellcheck="false" placeholder="Dán danh sách link hoặc văn bản thô vào đây... (Ví dụ: https://vt.tiktok.com/... hoặc https://instagram.com/reel/... rồi bấm '⚡ Lọc &amp; Làm sạch')"></textarea>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="actions-grid">
+        <button type="button" id="btnFilter" class="btn primary" title="Bóc tách link sạch, loại bỏ tracking và trùng lặp">
+          ⚡ Lọc &amp; Làm sạch
+        </button>
+        <button type="button" id="btnCopy" class="btn success" title="Copy danh sách link đang hiện">
+          📋 Copy danh sách
+        </button>
+        <button type="button" id="btnPaste" class="btn ghost" title="Dán nội dung từ clipboard vào ô">
+          📥 Dán Clipboard
+        </button>
+        <button type="button" id="btnScanTab" class="btn secondary" title="Quét link từ tab mạng xã hội đang mở">
+          🔄 Quét từ tab
+        </button>
+        <button type="button" id="btnClear" class="btn ghost danger" title="Xóa toàn bộ nội dung">
+          🗑️ Xóa
+        </button>
+      </div>
+
+      <!-- Status banner -->
+      <p id="status" class="status"></p>
+    </section>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

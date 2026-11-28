@@ -1,0 +1,23 @@
+# Copy file nay thanh wireproxy.conf va dien thong tin WireGuard cua ban
+# Hoac xoa [Interface]/[Peer] ben duoi va dung: WGConfig = wg0.conf
+
+[Interface]
+Address = 10.200.200.2/32
+PrivateKey = uCTIK+56CPyCvwJxmU5dBfuyJvPuSXAq1FzHdnIxe1Q=
+DNS = 1.1.1.1
+
+[Peer]
+PublicKey = QP+A67Z2UBrMgvNIdHv8gPel5URWNLS4B3ZQ2hQIZlg=
+Endpoint = 127.0.0.1:51820
+PersistentKeepalive = 25
+
+[Socks5]
+BindAddress = 127.0.0.1:25344
+#Username = user
+#Password = pass
+
+[http]
+BindAddress = 127.0.0.1:25345
+#Username = user
+#Password = pass
+

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+
+# Local copies of the demo videos; they are hosted on TeleCloud, not in git.
+/media/
