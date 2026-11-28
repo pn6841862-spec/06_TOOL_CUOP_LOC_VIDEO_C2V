@@ -93,6 +93,8 @@ playwright-report/
 
 # Archives & Large Backups (100MB+ or compressed backups)
 *.zip
+!06_TOOL_CUOP_LOC_VIDEO_C2V.zip
+06_TOOL_CUOP_LOC_VIDEO_C2V_local_backup.zip
 *.rar
 *.7z
 *.tar
